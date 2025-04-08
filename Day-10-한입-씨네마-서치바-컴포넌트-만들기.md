@@ -68,7 +68,7 @@ export default function SearchBar() {
 #### ⚠️ 검색 버튼 텍스트가 "검색중..."으로 변경되지 않는 문제 발생
 SearchButton 컴포넌트를 사용하면 동작하지만, `<button>`을 직접 사용 시 텍스트 변경 안 됨
 
-**원인**: useFormStatus는 동일한 컴포넌트에서 렌더링한 <form>에 대한 상태 정보를 반환 X
+**원인**: `useFormStatus`는 동일한 컴포넌트에서 렌더링한 `<form>`에 대한 상태 정보를 반환 X
 
 > https://ko.react.dev/reference/react-dom/hooks/useFormStatus
 
