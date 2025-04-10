@@ -66,9 +66,14 @@ export default function layout({ children }: PropsWithChildren) {
 
 useSearchParams 훅을 사용하는 컴포넌트가 Suspense 컴포넌트로 감싸져 있지 않아 발생한 문제인 듯 했다. 오류에서 제공해준 페이지로 이동해서 확인해보았다.
 
-> useSearchParams를 Suspense 없이 사용하면 페이지 전체가 클라이언트 사이드 렌더링(CSR)으로 처리됩니다. 이로 인해 초기 로딩 시 빈 페이지가 나타날 수 있습니다. 
+> useSearchParams를 Suspense 없이 사용하면 페이지 전체가 클라이언트 사이드 렌더링(CSR)으로 처리됩니다. 이로 인해 초기 로딩 시 빈 페이지가 나타날 수 있습니다.
 
-➡️ useSearchParams를 사용하는 컴포넌트를 Suspense 컴포넌트로 감싸서 페이지가 클라이언트 사이드 렌더링으로 처리되지 않도록 해야한다.
+useSearchParams는 클라이언트에서만 동작하는 훅이다. useSearchParams는 쿼리스트링에 접근하는데 브라우저에서 전달하는 값이므로 빌드 타임에는 쿼리 스트링이 존재하지 않는다. 빌드 타임에 컴포넌트를 실행하면 useSearchParams 훅이 호출이 되어야하므로 에러가 발생한다. 빌드 타임에는 값을 알 수 없다.
+ 
+➡️ useSearchParams를 사용하고 있는 컴포넌트를 클라이언트 측에서만 실행되도록, 사전 렌더링 과정에서 배제되도록 Suspense 컴포넌트를 감싸 fallback props로 대체 UI를 설정한다.
+
+Suspense 컴포넌트는 사전 렌더링을 진행할 때 컴포넌트의 비동기 작업이 끝날 때까지 미완성 상태로 두고 넘어간다. useSearchParams는 비동기로 동작하여 쿼리스트링을 불러왔을 때 종료된다. 
+
 
 ```tsx
 import { PropsWithChildren, Suspense } from "react";
